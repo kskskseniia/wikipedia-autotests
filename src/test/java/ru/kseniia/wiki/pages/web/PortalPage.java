@@ -1,13 +1,13 @@
 package ru.kseniia.wiki.pages.web;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 
 public class PortalPage {
 
@@ -35,8 +35,7 @@ public class PortalPage {
 
     public boolean isLanguageSelectorEnabled() {
         return wait.until(
-                ExpectedConditions.presenceOfElementLocated(LANGUAGE)
-        ).isEnabled();
+                ExpectedConditions.presenceOfElementLocated(LANGUAGE)).isEnabled();
     }
 
     public void openEnglishVersion() {
@@ -46,12 +45,11 @@ public class PortalPage {
         wait.until(ExpectedConditions.urlContains("en.wikipedia.org"));
     }
 
-    public ArticlePage search(String query) {
-        new Select(driver.findElement(LANGUAGE)).selectByValue("en");
+    public ArticlePage search(String query, String language) {
+        new Select(driver.findElement(LANGUAGE)).selectByValue(language);
 
         var input = wait.until(
-                ExpectedConditions.elementToBeClickable(SEARCH_INPUT)
-        );
+                ExpectedConditions.elementToBeClickable(SEARCH_INPUT));
 
         input.clear();
         input.sendKeys(query, Keys.ENTER);
