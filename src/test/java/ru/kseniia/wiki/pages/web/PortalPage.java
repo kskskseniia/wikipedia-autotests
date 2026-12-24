@@ -45,7 +45,7 @@ public class PortalPage {
         wait.until(ExpectedConditions.urlContains("en.wikipedia.org"));
     }
 
-    public ArticlePage search(String query, String language) {
+    private void submitSearch(String query, String language) {
         new Select(driver.findElement(LANGUAGE)).selectByValue(language);
 
         var input = wait.until(
@@ -53,7 +53,15 @@ public class PortalPage {
 
         input.clear();
         input.sendKeys(query, Keys.ENTER);
+    }
 
+    public ArticlePage search(String query, String language) {
+        submitSearch(query, language);
         return new ArticlePage(driver);
+    }
+
+    public SearchResultsPage searchWithoutResults(String query, String language) {
+        submitSearch(query, language);
+        return new SearchResultsPage(driver);
     }
 }
