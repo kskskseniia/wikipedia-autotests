@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+*.apk
+.env
+local.properties
+start.ps1
