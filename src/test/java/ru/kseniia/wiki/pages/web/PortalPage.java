@@ -1,15 +1,20 @@
 package ru.kseniia.wiki.pages.web;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
 public class PortalPage {
+
     private static final By SEARCH_INPUT = By.id("searchInput");
     private static final By LANGUAGE = By.id("searchLanguage");
+    private static final By ENGLISH_LINK = By.id("js-link-box-en");
+
     private final WebDriver driver;
     private final WebDriverWait wait;
 
@@ -29,6 +34,28 @@ public class PortalPage {
     }
 
     public boolean isLanguageSelectorEnabled() {
-        return wait.until(ExpectedConditions.presenceOfElementLocated(LANGUAGE)).isEnabled();
+        return wait.until(
+                ExpectedConditions.presenceOfElementLocated(LANGUAGE)
+        ).isEnabled();
+    }
+
+    public void openEnglishVersion() {
+        wait.until(ExpectedConditions.elementToBeClickable(ENGLISH_LINK))
+                .click();
+
+        wait.until(ExpectedConditions.urlContains("en.wikipedia.org"));
+    }
+
+    public ArticlePage search(String query) {
+        new Select(driver.findElement(LANGUAGE)).selectByValue("en");
+
+        var input = wait.until(
+                ExpectedConditions.elementToBeClickable(SEARCH_INPUT)
+        );
+
+        input.clear();
+        input.sendKeys(query, Keys.ENTER);
+
+        return new ArticlePage(driver);
     }
 }
