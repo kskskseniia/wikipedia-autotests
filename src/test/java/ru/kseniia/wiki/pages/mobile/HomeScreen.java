@@ -53,4 +53,11 @@ public class HomeScreen {
             driver.navigate().back();
         }
     }
+
+    public SearchScreen openSearch() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(SEARCH))
+                .click();
+
+        return new SearchScreen(driver);
+    }
 }
