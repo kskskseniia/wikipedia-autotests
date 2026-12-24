@@ -9,6 +9,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <selenium.version>4.49.0</selenium.version>
+        <test.pattern>**/*Test.java</test.pattern>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -33,12 +34,12 @@
             <version>7.11.0</version>
             <scope>test</scope>
         </dependency>
-                    <dependency>
-                <groupId>io.appium</groupId>
-                <artifactId>java-client</artifactId>
-                <version>10.1.1</version>
-                <scope>test</scope>
-            </dependency>
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>java-client</artifactId>
+            <version>10.1.1</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
@@ -53,8 +54,26 @@
                 <version>3.5.4</version>
                 <configuration>
                     <failIfNoTests>true</failIfNoTests>
+                    <includes>
+                        <include>${test.pattern}</include>
+                    </includes>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>web</id>
+            <properties>
+                <test.pattern>**/tests/web/*Test.java</test.pattern>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>mobile</id>
+            <properties>
+                <test.pattern>**/tests/mobile/*Test.java</test.pattern>
+            </properties>
+        </profile>
+    </profiles>
 </project>
