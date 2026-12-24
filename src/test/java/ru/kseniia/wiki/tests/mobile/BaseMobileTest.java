@@ -1,17 +1,21 @@
 package ru.kseniia.wiki.tests.mobile;
 
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import ru.kseniia.wiki.config.Config;
-
 import java.net.MalformedURLException;
 import java.net.URI;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.android.options.UiAutomator2Options;
+import ru.kseniia.wiki.config.Config;
+import ru.kseniia.wiki.pages.mobile.HomeScreen;
 
 public abstract class BaseMobileTest {
 
     protected AndroidDriver driver;
+
+    protected HomeScreen homeScreen;
 
     @BeforeMethod
     public void startApplication() throws MalformedURLException {
@@ -23,8 +27,7 @@ public abstract class BaseMobileTest {
                 .setAppActivity(Config.get("mobile.appActivity"))
                 .setNoReset(true)
                 .setNewCommandTimeout(
-                        Config.timeout("mobile.commandTimeout")
-                );
+                        Config.timeout("mobile.commandTimeout"));
 
         String udid = Config.get("mobile.udid");
 
@@ -36,8 +39,10 @@ public abstract class BaseMobileTest {
 
         driver = new AndroidDriver(
                 URI.create(Config.get("appium.url")).toURL(),
-                options
-        );
+                options);
+
+        homeScreen = new HomeScreen(driver);
+        homeScreen.prepare();
     }
 
     @AfterMethod(alwaysRun = true)
