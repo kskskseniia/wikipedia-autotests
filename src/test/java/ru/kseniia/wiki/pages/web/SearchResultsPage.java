@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+import ru.kseniia.wiki.config.Config;
 
 public class SearchResultsPage {
 
@@ -15,7 +15,7 @@ public class SearchResultsPage {
     private final WebDriverWait wait;
 
     public SearchResultsPage(WebDriver driver) {
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait = new WebDriverWait(driver, Config.timeout("web.timeout"));
     }
 
     public String getNoResultsMessage() {

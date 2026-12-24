@@ -1,6 +1,6 @@
 package ru.kseniia.wiki.pages.web;
 
-import java.time.Duration;
+import ru.kseniia.wiki.config.Config;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -20,11 +20,11 @@ public class PortalPage {
 
     public PortalPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait = new WebDriverWait(driver, Config.timeout("web.timeout"));
     }
 
     public PortalPage open() {
-        driver.get("https://www.wikipedia.org/");
+        driver.get(Config.get("web.url"));
         wait.until(ExpectedConditions.elementToBeClickable(SEARCH_INPUT));
         return this;
     }

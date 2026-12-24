@@ -1,5 +1,7 @@
 package ru.kseniia.wiki.tests.web;
 
+import ru.kseniia.wiki.config.Config;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -14,7 +16,7 @@ public abstract class BaseWebTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--window-size=1440,1000");
 
-        if (Boolean.getBoolean("headless")) {
+        if (Boolean.parseBoolean(Config.get("headless"))) {
             options.addArguments("--headless");
         }
         driver = new ChromeDriver(options);

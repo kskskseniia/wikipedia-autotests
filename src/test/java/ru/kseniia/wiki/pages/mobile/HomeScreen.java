@@ -6,7 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+import ru.kseniia.wiki.config.Config;
 
 public class HomeScreen {
 
@@ -22,7 +22,7 @@ public class HomeScreen {
 
     public HomeScreen(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        this.wait = new WebDriverWait(driver, Config.timeout("mobile.timeout"));
     }
 
     public boolean isHomeDisplayed() {

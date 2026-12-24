@@ -1,6 +1,6 @@
 package ru.kseniia.wiki.pages.mobile;
 
-import java.time.Duration;
+import ru.kseniia.wiki.config.Config;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -24,7 +24,7 @@ public class SearchScreen {
 
     public SearchScreen(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        this.wait = new WebDriverWait(driver, Config.timeout("mobile.timeout"));
     }
 
     public SearchScreen search(String query) {
