@@ -30,6 +30,17 @@ public class ArticleScreen {
     }
 
     public String getTitle() {
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.visibilityOfElementLocated(GOT_IT),
+                ExpectedConditions.visibilityOfElementLocated(ARTICLE_TITLE)));
+
+        if (!driver.findElements(GOT_IT).isEmpty()) {
+            driver.findElement(GOT_IT).click();
+
+            wait.until(
+                    ExpectedConditions.invisibilityOfElementLocated(GOT_IT));
+        }
+
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(ARTICLE_TITLE)).getText();
     }
