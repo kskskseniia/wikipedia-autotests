@@ -9,7 +9,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <selenium.version>4.49.0</selenium.version>
-        <test.pattern>**/*Test.java</test.pattern>
+        <test.pattern>**/tests/web/*Test.java,**/tests/mobile/*Test.java</test.pattern>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -73,6 +73,20 @@
             <id>mobile</id>
             <properties>
                 <test.pattern>**/tests/mobile/*Test.java</test.pattern>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>api</id>
+            <properties>
+                <test.pattern>**/tests/api/*Test.java</test.pattern>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>all</id>
+            <properties>
+                <test.pattern>**/*Test.java</test.pattern>
             </properties>
         </profile>
     </profiles>
