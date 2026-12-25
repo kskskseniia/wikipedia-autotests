@@ -2,12 +2,16 @@ package ru.kseniia.wiki.pages.mobile;
 
 import ru.kseniia.wiki.config.Config;
 
-import java.util.Map;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.Rectangle;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
@@ -30,19 +34,26 @@ public class ArticleScreen {
     }
 
     public String getTitle() {
-        wait.until(ExpectedConditions.or(
-                ExpectedConditions.visibilityOfElementLocated(GOT_IT),
-                ExpectedConditions.visibilityOfElementLocated(ARTICLE_TITLE)));
+        return wait.until(d -> {
+            PopupHandler.dismissYearReview(driver);
 
-        if (!driver.findElements(GOT_IT).isEmpty()) {
-            driver.findElement(GOT_IT).click();
+            if (!driver.findElements(GOT_IT).isEmpty()) {
+                driver.findElement(GOT_IT).click();
+                return null;
+            }
 
-            wait.until(
-                    ExpectedConditions.invisibilityOfElementLocated(GOT_IT));
-        }
+            var titles = driver.findElements(ARTICLE_TITLE);
 
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(ARTICLE_TITLE)).getText();
+            if (!titles.isEmpty() && titles.get(0).isDisplayed()) {
+                String title = titles.get(0).getText();
+
+                if (!title.isBlank()) {
+                    return title;
+                }
+            }
+
+            return null;
+        });
     }
 
     public boolean isWebDriverSectionVisible() {
@@ -61,16 +72,14 @@ public class ArticleScreen {
     }
 
     public boolean scrollToWebDriverSection() {
-        var size = driver.manage().window().getSize();
+        for (int i = 0; i < 20; i++) {
+            PopupHandler.dismissYearReview(driver);
 
-        for (int i = 0; i < 15; i++) {
-            driver.executeScript("mobile: scrollGesture", Map.of(
-                    "left", (int) (size.getWidth() * 0.1),
-                    "top", (int) (size.getHeight() * 0.2),
-                    "width", (int) (size.getWidth() * 0.8),
-                    "height", (int) (size.getHeight() * 0.6),
-                    "direction", "down",
-                    "percent", 0.75));
+            if (!driver.findElements(GOT_IT).isEmpty()) {
+                driver.findElement(GOT_IT).click();
+            }
+
+            swipeUp();
 
             if (isWebDriverSectionVisible()) {
                 return true;
@@ -78,5 +87,36 @@ public class ArticleScreen {
         }
 
         return false;
+    }
+
+    private void swipeUp() {
+        var size = driver.manage().window().getSize();
+
+        int x = size.getWidth() / 2;
+        int startY = (int) (size.getHeight() * 0.75);
+        int endY = (int) (size.getHeight() * 0.25);
+
+        PointerInput finger = new PointerInput(
+                PointerInput.Kind.TOUCH, "finger");
+
+        Sequence swipe = new Sequence(finger, 0);
+
+        swipe.addAction(finger.createPointerMove(
+                Duration.ZERO,
+                PointerInput.Origin.viewport(),
+                x, startY));
+
+        swipe.addAction(finger.createPointerDown(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        swipe.addAction(finger.createPointerMove(
+                Duration.ofMillis(500),
+                PointerInput.Origin.viewport(),
+                x, endY));
+
+        swipe.addAction(finger.createPointerUp(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(List.of(swipe));
     }
 }

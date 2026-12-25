@@ -22,9 +22,7 @@ public class HomeScreen {
     private static final By SKIP = AppiumBy.xpath(
             "//*[@text='Skip']/ancestor-or-self::*[@clickable='true'][1]");
 
-    private static final By REVIEW = AppiumBy.xpath(
-            "//*[contains(@text, 'Year in Review') " +
-                    "or contains(@text, 'YEAR IN REVIEW')]");
+    private static final By REVIEW = PopupHandler.YEAR_REVIEW;
 
     private final WebDriverWait wait;
 
@@ -68,8 +66,7 @@ public class HomeScreen {
             }
 
             if (action == REVIEW) {
-                driver.navigate().back();
-                wait.until(ExpectedConditions.invisibilityOfElementLocated(REVIEW));
+                PopupHandler.dismissYearReview(driver);
             } else {
                 wait.until(ExpectedConditions.elementToBeClickable(action))
                         .click();
